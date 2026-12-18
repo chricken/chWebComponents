@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Components Demo</title>
+    <script type="module">
+        'use strict';
+
+        import './components/dummy/index.js';
+        import './components/modal/index.js';
+        import './components/alert/index.js';
+        import './components/confirm/index.js';
+        import './components/prompt/index.js';
+        import './components/select/index.js';
+        // Hinweis: alert/confirm/prompt/select erben von Modal (importieren ../modal/index.js selbst)
+    </script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 40px;
+        }
+        button.demo-btn {
+            margin: 8px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Komponenten Demo</h1>
+
+<button class="demo-btn" id="btn-modal">Modal öffnen</button>
+<button class="demo-btn" id="btn-alert">Alert öffnen</button>
+<button class="demo-btn" id="btn-confirm">Confirm öffnen</button>
+<button class="demo-btn" id="btn-prompt">Prompt öffnen</button>
+<button class="demo-btn" id="btn-select">Select öffnen</button>
+
+<!-- Komponenten-Instanzen -->
+<ch-modal id="modal"></ch-modal>
+<ch-alert id="alert"></ch-alert>
+<ch-confirm id="confirm"></ch-confirm>
+<ch-prompt id="prompt"></ch-prompt>
+<ch-select id="select"></ch-select>
+
+<script type="module">
+    'use strict';
+
+    // Modal
+    const modal = document.getElementById('modal');
+    document.getElementById('btn-modal').addEventListener('click', () => {
+        modal.init({
+            title: 'Mein Modal',
+            content: '<p>Das ist der Inhalt des Modals.</p>',
+            backgroundOpacity: 0.6,
+            width: '600px',
+            height: '400px'
+        });
+    });
+    modal.addEventListener('ch-modal-close', () => console.log('Modal geschlossen'));
+
+    // Alert
+    const alert = document.getElementById('alert');
+    document.getElementById('btn-alert').addEventListener('click', () => {
+        alert.init({
+            content: 'Dies ist eine wichtige Meldung!',
+            buttonText: 'Verstanden'
+        });
+    });
+    alert.addEventListener('ch-alert-close', () => console.log('Alert geschlossen'));
+
+    // Confirm
+    const confirm = document.getElementById('confirm');
+    document.getElementById('btn-confirm').addEventListener('click', () => {
+        confirm.init({
+            content: 'Möchten Sie diese Aktion wirklich ausführen?',
+            okText: 'Ja, fortfahren',
+            cancelText: 'Nein, abbrechen'
+        });
+    });
+    confirm.addEventListener('ch-confirm-ok', () => console.log('Confirm: OK'));
+    confirm.addEventListener('ch-confirm-cancel', () => console.log('Confirm: Abbrechen'));
+
+    // Prompt
+    const prompt = document.getElementById('prompt');
+    document.getElementById('btn-prompt').addEventListener('click', () => {
+        prompt.init({
+            content: 'Bitte geben Sie Ihren Namen ein:',
+            okText: 'Senden',
+            cancelText: 'Abbrechen',
+            defaultText: 'Max Mustermann'
+        });
+    });
+    prompt.addEventListener('ch-prompt-ok', (e) => console.log('Prompt OK:', e.detail.value));
+    prompt.addEventListener('ch-prompt-cancel', () => console.log('Prompt: Abbrechen'));
+
+    // Select
+    const select = document.getElementById('select');
+    document.getElementById('btn-select').addEventListener('click', () => {
+        select.init({
+            options: ['Option A', 'Option B', 'Option C', 'Option D'],
+            cancelText: 'Abbrechen'
+        });
+    });
+    select.addEventListener('ch-select-option', (e) => console.log('Select:', e.detail.index, e.detail.value));
+    select.addEventListener('ch-select-cancel', () => console.log('Select: Abbrechen'));
+</script>
+
+</body>
+</html>

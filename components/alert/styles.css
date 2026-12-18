@@ -1,0 +1,25 @@
+@import '../all.css';
+
+.ch-alert-body {
+    margin-bottom: 8px;
+}
+
+.ch-alert-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.ch-alert-btn {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.ch-alert-btn:hover {
+    background: #0069d9;
+}

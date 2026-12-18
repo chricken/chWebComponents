@@ -1,0 +1,42 @@
+@import '../all.css';
+
+.ch-select-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ch-select-option {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ch-select-option:hover {
+    background: #e2e6ea;
+    border-color: #007bff;
+}
+
+.ch-select-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.ch-select-cancel {
+    background: #6c757d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.ch-select-cancel:hover {
+    background: #5a6268;
+}

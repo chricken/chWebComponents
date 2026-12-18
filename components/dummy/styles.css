@@ -1,0 +1,3 @@
+/* Dies wird mehrfach importiert. Das regelt der Browser */
+@import '../all.css';
+
